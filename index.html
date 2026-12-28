@@ -241,7 +241,7 @@ function distractors(idx){
   return out;
 }
 
-let session = [], pos = 0, sessionCorrect = 0, sessionGuesses = 0, answered = false, currentChoices = [];
+let session = [], pos = 0, sessionCorrect = 0, sessionGuesses = 0, served = 0, retried = {}, retryList = [], answered = false, currentChoices = [];
 
 function buildSession(){
   const due = [], fresh = [];
@@ -249,9 +249,9 @@ function buildSession(){
     if (isDue(i)) due.push(i);
     else if (!rec(i)) fresh.push(i);
   }
-  due.sort(()=>Math.random()-0.5);
+  due.sort((a,b)=> (rec(a).due||0) - (rec(b).due||0));
   session = due.concat(fresh).slice(0,15);
-  pos = 0; sessionCorrect = 0; sessionGuesses = 0;
+  pos = 0; sessionCorrect = 0; sessionGuesses = 0; served = 0; retried = {}; retryList = [];
 }
 
 function prefetch(from){
@@ -262,11 +262,12 @@ function prefetch(from){
 
 function showQuestion(){
   answered = false;
+  served++;
   const idx = session[pos];
   const car = CARS[idx];
-  document.getElementById('qCount').textContent = 'Question ' + (pos+1) + ' of ' + session.length;
+  document.getElementById('qCount').textContent = 'Question ' + served + ' of 15';
   document.getElementById('qScore').textContent = 'Score ' + sessionCorrect;
-  document.getElementById('qBarFill').style.width = Math.round(100*pos/session.length) + '%';
+  document.getElementById('qBarFill').style.width = Math.round(100*(served-1)/15) + '%';
   document.getElementById('photoCard').className = 'qphoto';
   document.getElementById('correctTag').classList.add('hidden');
   document.getElementById('cmpWrap').classList.add('hidden');
@@ -303,7 +304,6 @@ function settle(idx, kind){
   } else {
     r.step = 0;
     r.due = now + LADDER[0];
-    if (pos < session.length-2 && !session.slice(pos+1).includes(idx)) session.push(idx);
   }
   store.cars[idx] = r; save();
   return r;
@@ -319,6 +319,7 @@ function answer(ci, btn){
   store.seen++;
   if (right){ store.correct++; sessionCorrect++; }
   const r = settle(idx, right ? 'right' : 'wrong');
+  if (!right) noteMiss(idx);
   reveal(idx, right ? 'right' : 'wrong', ci, r);
 }
 
@@ -327,7 +328,18 @@ function dontKnow(){
   answered = true;
   const idx = session[pos];
   const r = settle(idx, 'wrong');
+  noteMiss(idx);
   reveal(idx, 'none', -1, r);
+}
+
+function noteMiss(idx){
+  if (retried[idx]) return;
+  retried[idx] = true;
+  for (let t = session.length-1; t > pos; t--){
+    const cand = session[t];
+    if (!rec(cand) && cand !== idx){ session.splice(t,1); break; }
+  }
+  retryList.push(idx);
 }
 
 function reveal(idx, kind, pickIdx, r){
@@ -339,14 +351,14 @@ function reveal(idx, kind, pickIdx, r){
     else b.classList.add('dim');
   });
   document.getElementById('qScore').textContent = 'Score ' + sessionCorrect;
-  document.getElementById('qBarFill').style.width = Math.round(100*(pos+1)/session.length) + '%';
+  document.getElementById('qBarFill').style.width = Math.round(100*served/15) + '%';
   const card = document.getElementById('photoCard');
   card.classList.add(kind==='right' ? 'revealed' : (kind==='wrong' ? 'revealed-missed' : 'revealed-neutral'));
   const tag = document.getElementById('correctTag');
   tag.textContent = kind==='right' ? 'Correct' : 'Answer';
   tag.className = 'qcorrect-tag' + (kind==='right' ? '' : ' answer');
   document.getElementById('qAnswer').textContent = car.m;
-  const lastBtn = (pos >= session.length-1) ? 'See results' : 'Next';
+  const lastBtn = (served >= 15 || (pos >= session.length-1 && retryList.length===0)) ? 'See results' : 'Next';
   document.getElementById('nextBtn').textContent = lastBtn;
   document.getElementById('nextSmall').textContent = lastBtn;
   document.getElementById('dontKnowBtn').classList.add('hidden');
@@ -385,8 +397,12 @@ function reveal(idx, kind, pickIdx, r){
 }
 
 function next(){
+  if (served >= 15){ finish(); return; }
   pos++;
-  if (pos >= session.length){ finish(); return; }
+  if (pos >= session.length){
+    if (retryList.length){ session = session.concat(retryList); retryList = []; }
+    else { finish(); return; }
+  }
   showQuestion();
 }
 
@@ -395,7 +411,7 @@ function finish(){
   document.getElementById('masthead').classList.remove('hidden');
   document.getElementById('topBlock').classList.remove('hidden');
   document.getElementById('done').classList.remove('hidden');
-  document.getElementById('bigScore').textContent = sessionCorrect + ' / ' + session.length;
+  document.getElementById('bigScore').textContent = sessionCorrect + ' / ' + served;
   let learned=0, due=0, nextDue=0;
   const now2 = Date.now();
   for (const k in store.cars){ const r = store.cars[k]; if (r.step>=2) learned++; if (r.due && r.due<=now2) due++; else if (r.due && (!nextDue || r.due<nextDue)) nextDue = r.due; }
