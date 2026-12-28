@@ -133,6 +133,8 @@
       <p class="note">The $100k+ queue: 175 cars priced at $100,000 or more when new, most popular first.</p>
       <button class="qbig lux" id="lux200Btn">Start $200k+ session</button>
       <p class="note">The $200k+ queue: 125 cars priced at $200,000 or more when new, most popular first.</p>
+      <button class="qbig lux" id="lux500Btn">Start $500k+ session</button>
+      <p class="note">The $500k+ queue: 56 cars priced at $500,000 or more when new, most popular first.</p>
       <div class="note">Lifeboat edition on a standalone host, because Spaces are unreachable on this connection. The deck was rebuilt on Dec 29 with corrected years and the non-cars taken out, so progress starts fresh in this edition. Progress stays in this browser and does not sync back to the Space.</div>
     </div>
   </div>
@@ -202,6 +204,7 @@ const CARS = [{"b": "Toyota", "m": "Toyota Camry", "y": "1982–present", "bs": 
 const LUX = [50, 57, 63, 65, 70, 78, 84, 85, 96, 100, 107, 108, 110, 114, 118, 120, 121, 122, 128, 129, 146, 152, 153, 155, 156, 162, 163, 164, 177, 178, 186, 190, 198, 206, 207, 208, 209, 221, 229, 233, 234, 238, 239, 247, 250, 251, 257, 258, 259, 273, 280, 305, 308, 317, 323, 326, 327, 329, 333, 344, 346, 347, 360, 365, 366, 369, 371, 372, 374, 375, 386, 387, 392, 393, 397, 398, 400, 401, 415, 418, 419, 420, 423, 424, 426, 436, 437, 438, 441, 446, 447, 449, 450, 463, 464, 465, 467, 471, 473, 476, 478, 479, 480, 483, 484, 486, 493, 494, 496, 509, 510, 514, 527, 528, 537, 540, 541, 543, 545, 547, 562, 563, 564, 565, 571, 575, 576, 577, 579, 581, 582, 583, 586, 588, 589, 595, 603, 604, 608, 610, 611, 612, 613, 614, 615, 616, 628, 635, 637, 640, 663, 664, 665, 676, 678, 681, 682, 684, 685, 698, 699, 702, 704, 705, 706, 707, 710, 711, 712, 714, 722, 724, 725, 726, 739, 742, 749, 750, 756, 757, 769, 771, 772, 783, 788, 790, 797, 802, 826, 832, 850, 854, 881, 882, 885, 886, 895, 899, 902, 906, 908, 909, 912, 916, 922, 924, 936, 940, 945, 946, 949, 950, 958, 977, 982, 989, 1013, 1035, 1036, 1039, 1053, 1054, 1058, 1072, 1079, 1081, 1082, 1088, 1092, 1112, 1120, 1123, 1135, 1137, 1156, 1167, 1189, 1196, 1207, 1218, 1226, 1232, 1236, 1237, 1243, 1244, 1251, 1264, 1265, 1283, 1307, 1324, 1325, 1329, 1332, 1340, 1341, 1353, 1367, 1375, 1380, 1398, 1399, 1403, 1404, 1411, 1413, 1415, 1417, 1418, 1421, 1425, 1427, 1428, 1429, 1436, 1446, 1452, 1455, 1456, 1476, 1477, 1490, 1497, 1515, 1517, 1518, 1525, 1527, 1528, 1529, 1567, 1626, 1661, 1665, 1680, 1685, 1750, 1754, 1779, 1780, 1783, 1788, 1793, 1807, 1815, 1816, 1827, 1828, 1829, 1831, 1832, 1838, 1891, 1904, 1934, 1987, 2006, 2007, 2079, 2099, 2100, 2126, 2141, 2142, 2146, 2181, 2185, 2251, 2254, 2318, 2414, 2436, 2465, 2495, 2564, 2791, 2792, 2798, 2866, 2867, 2869, 3016, 3037, 3050, 3071, 3073, 3089, 3097, 3098, 3106, 3126, 3128, 3136, 3161, 3210, 3225, 3290, 3314, 3321, 3440, 3444, 3495, 3524, 3530, 3550, 3619, 3622, 3644, 3652, 3653, 3662, 3678, 3770, 3816, 3850];
 const LUX100 = [63, 65, 70, 78, 85, 96, 110, 118, 122, 128, 146, 155, 186, 190, 239, 247, 250, 258, 259, 280, 308, 326, 333, 344, 369, 371, 372, 374, 386, 387, 397, 400, 420, 423, 424, 436, 437, 449, 450, 463, 464, 465, 467, 471, 476, 478, 479, 480, 483, 484, 493, 494, 509, 514, 527, 528, 540, 541, 543, 545, 547, 562, 563, 564, 565, 575, 576, 577, 579, 582, 583, 586, 588, 589, 595, 603, 604, 610, 611, 612, 613, 614, 640, 663, 664, 678, 682, 698, 699, 702, 706, 710, 711, 722, 724, 725, 739, 749, 769, 772, 783, 790, 802, 832, 850, 854, 881, 895, 899, 908, 909, 912, 916, 922, 936, 946, 958, 977, 989, 1013, 1053, 1082, 1135, 1332, 1380, 1525, 1527, 1665, 1779, 1780, 1807, 1827, 1828, 1829, 1831, 1832, 1838, 1891, 1934, 1987, 2006, 2007, 2079, 2099, 2100, 2126, 2141, 2142, 2146, 2181, 2185, 2251, 2254, 2318, 2414, 2436, 2465, 2495, 2564, 2791, 2792, 2798, 2866, 2867, 2869, 3016, 3071, 3136, 3161, 3210, 3225, 3290, 3321, 3816, 3850];
 const LUX200 = [146, 155, 190, 239, 259, 344, 369, 371, 372, 374, 386, 387, 397, 400, 420, 423, 424, 436, 437, 449, 463, 464, 465, 476, 478, 480, 484, 493, 494, 509, 527, 543, 545, 547, 562, 563, 564, 565, 575, 576, 577, 582, 583, 588, 595, 603, 610, 611, 612, 614, 640, 663, 664, 699, 702, 710, 722, 724, 725, 739, 749, 769, 772, 783, 790, 802, 832, 850, 854, 881, 908, 909, 912, 916, 936, 946, 958, 1013, 1082, 1380, 1525, 1527, 1665, 1779, 1780, 1807, 1827, 1828, 1829, 1831, 1832, 1838, 1891, 1987, 2006, 2007, 2079, 2099, 2100, 2126, 2141, 2142, 2146, 2181, 2185, 2251, 2254, 2318, 2414, 2465, 2495, 2564, 2791, 2792, 2798, 2866, 2867, 2869, 3016, 3136, 3161, 3210, 3321, 3816, 3850];
+const LUX500 = [372, 420, 437, 480, 494, 547, 562, 564, 576, 588, 610, 611, 614, 640, 663, 702, 724, 802, 832, 881, 1013, 1082, 1380, 1779, 1780, 1807, 1827, 1828, 1829, 1831, 1832, 1838, 1987, 2006, 2007, 2079, 2099, 2100, 2126, 2141, 2142, 2146, 2181, 2185, 2251, 2254, 2318, 2414, 2495, 2791, 2792, 2798, 2866, 2867, 2869, 3016];
 const LADDER = [10*60e3, 86400e3, 3*86400e3, 7*86400e3, 16*86400e3, 35*86400e3];
 const LADDER_LABEL = ['in 10 minutes','tomorrow','in 3 days','in a week','in 16 days','in 35 days'];
 const KEY = 'caridquiz-lifeboat-v5';
@@ -216,9 +219,9 @@ const LUXKEY = 'caridquiz-lifeboat-lux-v2';
 let luxStore = null;
 try { const raw = localStorage.getItem(LUXKEY); if (raw) luxStore = JSON.parse(raw); } catch(e) {}
 if (!luxStore) { luxStore = { cars:{}, seen:0, correct:0 }; try { localStorage.setItem(LUXKEY, JSON.stringify(luxStore)); } catch(e) {} }
-const TIERKEYS = { lux100: 'caridquiz-lifeboat-lux100-v1', lux200: 'caridquiz-lifeboat-lux200-v1' };
+const TIERKEYS = { lux100: 'caridquiz-lifeboat-lux100-v1', lux200: 'caridquiz-lifeboat-lux200-v1', lux500: 'caridquiz-lifeboat-lux500-v1' };
 const tierStores = {};
-for (const tm of ['lux100','lux200']) { let s = null; try { const raw = localStorage.getItem(TIERKEYS[tm]); if (raw) s = JSON.parse(raw); } catch(e) {} if (!s) { s = { cars:{}, seen:0, correct:0 }; try { localStorage.setItem(TIERKEYS[tm], JSON.stringify(s)); } catch(e) {} } tierStores[tm] = s; }
+for (const tm of ['lux100','lux200','lux500']) { let s = null; try { const raw = localStorage.getItem(TIERKEYS[tm]); if (raw) s = JSON.parse(raw); } catch(e) {} if (!s) { s = { cars:{}, seen:0, correct:0 }; try { localStorage.setItem(TIERKEYS[tm], JSON.stringify(s)); } catch(e) {} } tierStores[tm] = s; }
 function curStore(){ if (mode === 'luxury') return luxStore; if (tierStores[mode]) return tierStores[mode]; return store; }
 function saveCur(){ const s = curStore(); const k = s === luxStore ? LUXKEY : (TIERKEYS[mode] || KEY); try { localStorage.setItem(k, JSON.stringify(s)); } catch(e) {} }
 function rec(i){ return curStore().cars[i] || null; }
@@ -266,7 +269,7 @@ let session = [], pos = 0, sessionCorrect = 0, sessionGuesses = 0, served = 0, r
 
 function buildSession(){
   const due = [], fresh = [];
-  const pool = mode === 'luxury' ? LUX : mode === 'lux100' ? LUX100 : mode === 'lux200' ? LUX200 : CARS.map((_,i)=>i);
+  const pool = mode === 'luxury' ? LUX : mode === 'lux100' ? LUX100 : mode === 'lux200' ? LUX200 : mode === 'lux500' ? LUX500 : CARS.map((_,i)=>i);
   for (const i of pool){
     if (isDue(i)) due.push(i);
     else if (!rec(i)) fresh.push(i);
@@ -471,6 +474,7 @@ document.getElementById('startBtn').onclick = ()=>start('normal');
 document.getElementById('luxBtn').onclick = ()=>start('luxury');
 document.getElementById('lux100Btn').onclick = ()=>start('lux100');
 document.getElementById('lux200Btn').onclick = ()=>start('lux200');
+document.getElementById('lux500Btn').onclick = ()=>start('lux500');
 document.getElementById('againBtn').onclick = ()=>start(mode);
 document.getElementById('homeBtn').onclick = ()=>{
   document.getElementById('done').classList.add('hidden');
