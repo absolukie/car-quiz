@@ -50,6 +50,9 @@
   .qmain { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:center center; z-index:1; }
   .qyear { position:absolute; top:12px; left:12px; z-index:3; display:inline-flex; background:rgba(7,8,11,.90); color:#fff; border:1px solid rgba(255,255,255,.22); font-family:'Barlow Condensed', sans-serif; font-weight:700; font-size:20px; letter-spacing:.06em; line-height:1; padding:8px 13px 7px; border-radius:999px; box-shadow:0 2px 10px rgba(0,0,0,.45); font-variant-numeric:tabular-nums; }
   @media (max-width:560px){ .qyear { font-size:18px; top:10px; left:10px; padding:7px 11px 6px; } }
+  .qprice { position:absolute; top:12px; right:12px; z-index:3; display:inline-flex; background:rgba(7,8,11,.90); color:#fff; border:1px solid rgba(255,255,255,.22); font-family:'Barlow Condensed', sans-serif; font-weight:700; font-size:20px; letter-spacing:.06em; line-height:1; padding:8px 13px 7px; border-radius:999px; box-shadow:0 2px 10px rgba(0,0,0,.45); font-variant-numeric:tabular-nums; }
+  .qprice.below { top:56px; }
+  @media (max-width:560px){ .qprice { font-size:18px; top:10px; right:10px; padding:7px 11px 6px; } .qprice.below { top:50px; } }
   .qcorrect-tag { position:absolute; top:12px; right:12px; z-index:3; display:inline-flex; background:#1d7a49; color:#fff; border:1px solid rgba(255,255,255,.25); font-family:'Barlow Condensed', sans-serif; font-weight:700; font-size:17px; letter-spacing:.08em; text-transform:uppercase; line-height:1; padding:7px 12px 6px; border-radius:999px; box-shadow:0 2px 10px rgba(0,0,0,.45); }
   .qcorrect-tag.answer { background:#3f454f; color:#e5e7eb; border-color:rgba(255,255,255,.18); }
   @media (max-width:560px){ .qcorrect-tag { font-size:15px; top:10px; right:10px; padding:6px 10px 5px; } }
@@ -144,6 +147,7 @@
         <img class="qmain" id="photoMain" alt="Car photo">
         <div class="qyear" id="yearChip"></div>
         <div class="qcorrect-tag hidden" id="correctTag"></div>
+        <div class="qprice hidden" id="priceChip"></div>
       </div>
       <div class="qmainstrip hidden" id="nameStrip"></div>
     </div>
@@ -287,6 +291,10 @@ function showQuestion(){
   const chip = document.getElementById('yearChip');
   chip.textContent = car.py || '';
   chip.style.display = car.py ? '' : 'none';
+  const pchip = document.getElementById('priceChip');
+  pchip.textContent = car.pr || '';
+  pchip.classList.toggle('hidden', !car.pr);
+  pchip.classList.remove('below');
   document.getElementById('nameStrip').classList.add('hidden');
   document.getElementById('reveal').classList.add('hidden');
   document.getElementById('nextSmall').classList.add('hidden');
@@ -368,6 +376,7 @@ function reveal(idx, kind, pickIdx, r){
   const tag = document.getElementById('correctTag');
   tag.textContent = kind==='right' ? 'Correct' : 'Answer';
   tag.className = 'qcorrect-tag' + (kind==='right' ? '' : ' answer');
+  if (car.pr) document.getElementById('priceChip').classList.add('below');
   document.getElementById('qAnswer').textContent = car.m;
   const lastBtn = (served >= 15 || (pos >= session.length-1 && retryList.length===0)) ? 'See results' : 'Next';
   document.getElementById('nextBtn').textContent = lastBtn;
