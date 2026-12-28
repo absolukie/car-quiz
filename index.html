@@ -6,106 +6,175 @@
 <title>Car ID Quiz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
-  :root { color-scheme: dark; }
+  :root { color-scheme: dark; --bg:#0b0c0f; --bg2:#101216; --surface:#15171c; --surface2:#1b1e24; --line:#262a32; --line2:#333842; --text:#f2f3f5; --muted:#9aa1ad; --faint:#6b7280; --accent:#e8321e; --amber:#f5b921; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body { margin:0; font-family:'Barlow', -apple-system, system-ui, sans-serif; background:#0b0d10; color:#f2f4f7; }
-  .wrap { max-width:600px; margin:0 auto; padding:14px 12px 44px; }
-  .brand { font-family:'Barlow Condensed', sans-serif; font-size:15px; letter-spacing:.14em; text-transform:uppercase; color:#8b95a3; }
-  h1 { font-family:'Barlow Condensed', sans-serif; font-size:34px; font-weight:700; margin:2px 0 10px; letter-spacing:.01em; }
-  .stats { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
-  .stat { background:#15181d; border:1px solid #242a33; border-radius:12px; padding:9px 13px; min-width:86px; }
-  .stat .k { font-size:11px; color:#8b95a3; text-transform:uppercase; letter-spacing:.07em; font-weight:600; }
-  .stat .v { font-size:19px; font-weight:700; }
-  button { font:inherit; border:0; border-radius:12px; cursor:pointer; }
-  .primary { background:#2f7cf6; color:#fff; font-weight:700; padding:15px 18px; width:100%; font-size:17px; }
-  .primary:active { filter:brightness(1.2); }
-  .ghost { background:#1a1f27; color:#c7cfda; font-weight:600; padding:12px 16px; width:100%; font-size:15px; border:1px solid #2a323e; }
-  .photocard { position:relative; border-radius:18px; overflow:hidden; background:#101318; aspect-ratio:16/10; }
-  .photocard .bg { position:absolute; inset:0; background-size:cover; background-position:center; filter:blur(26px) brightness(.5); transform:scale(1.25); }
-  .photocard img.main { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
-  .yearchip { position:absolute; left:10px; bottom:10px; background:rgba(8,10,13,.8); color:#fff; padding:4px 11px; border-radius:999px; font-size:13.5px; font-weight:600; }
-  .namestrip { position:absolute; left:0; right:0; bottom:0; background:rgba(8,10,13,.82); color:#fff; padding:9px 12px; font-size:16px; font-weight:700; }
-  .qrow { display:flex; justify-content:space-between; align-items:center; gap:10px; margin:14px 0 10px; }
-  .qtitle { font-size:18px; font-weight:700; }
-  .qcount { color:#8b95a3; font-size:13.5px; white-space:nowrap; }
-  .nextsmall { background:#2f7cf6; color:#fff; font-weight:700; padding:9px 16px; font-size:15px; border-radius:10px; }
-  .opts { display:grid; gap:9px; }
-  .opt { background:#15181d; border:1px solid #2a323e; color:#f2f4f7; text-align:left; padding:14px; font-size:16.5px; font-weight:600; border-radius:12px; }
-  .opt:active { background:#1e242e; }
-  .opt.right { background:#14532d; border-color:#22c55e; }
-  .opt.wrong { background:#5b1d1d; border-color:#ef4444; }
-  .opt.dim { opacity:.5; }
-  .dontknow { margin-top:9px; }
-  .verdict { margin:16px 0 2px; font-family:'Barlow Condensed', sans-serif; font-size:30px; font-weight:700; letter-spacing:.03em; }
-  .verdict.good { color:#4ade80; }
-  .verdict.bad { color:#fbbf24; }
-  .verdict.none { color:#9aa5b1; }
-  .carousel { display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; padding:12px 2px 6px; -webkit-overflow-scrolling:touch; }
-  .carousel::-webkit-scrollbar { display:none; }
-  .ccard { flex:0 0 68%; scroll-snap-align:center; border-radius:14px; overflow:hidden; background:#15181d; border:2px solid #242a33; }
-  .ccard .cimg { position:relative; aspect-ratio:16/10; background:#101318; }
-  .ccard .cimg img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
-  .ccard .cname { padding:8px 11px; font-size:14.5px; font-weight:600; }
-  .ccard.isright { border-color:#22c55e; }
-  .ccard.ispick { border-color:#f59e0b; }
-  .facts { background:#15181d; border:1px solid #242a33; border-radius:12px; padding:8px 14px; margin-top:10px; }
-  .facts .row { display:flex; justify-content:space-between; gap:14px; padding:6px 0; font-size:14.5px; border-bottom:1px solid #20262f; }
-  .facts .row:last-child { border-bottom:0; }
-  .facts .row .k { color:#8b95a3; }
-  .facts .row .v { font-weight:600; text-align:right; }
-  .pill { display:inline-block; background:#1d2733; color:#7db4ff; border:1px solid #2c4258; padding:5px 12px; border-radius:999px; font-size:13.5px; font-weight:600; margin-top:10px; }
-  .nextbtn { margin-top:14px; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:'Barlow', system-ui, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:760px; margin:0 auto; padding:22px 20px 48px; overscroll-behavior:none; }
+  @media (max-width:560px){ .wrap { padding-left:14px; padding-right:14px; } }
+  .kicker { font-family:'Barlow Condensed', sans-serif; font-weight:600; font-size:13px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); margin:0 0 6px; }
+  h1.mast { font-family:'Barlow Condensed', sans-serif; font-weight:700; text-transform:uppercase; font-size:clamp(44px,8vw,84px); line-height:.95; margin:0; }
+  h1.mast .thin { font-weight:500; }
+  .qstats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:18px; }
+  .qstat { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:13px 10px; text-align:center; }
+  .qstat b { display:block; font-family:'Barlow Condensed', sans-serif; font-weight:700; font-size:32px; line-height:1; }
+  .qstat span { font-size:11.5px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; color:var(--faint); }
+  .qorder { color:var(--faint); font-size:13.5px; text-align:center; margin:12px 0 0; }
+  .qstart { text-align:center; padding:30px 6px 6px; }
+  .qstart h2, .qdone h2 { font-family:'Barlow Condensed', sans-serif; font-weight:700; text-transform:uppercase; line-height:1; margin:0 0 10px; }
+  .qstart h2 { font-size:clamp(34px,7vw,52px); }
+  .qstart p, .qdone p { color:var(--muted); font-size:16.5px; line-height:1.55; max-width:520px; margin:0 auto 12px; }
+  .qbig { display:inline-block; margin-top:14px; background:var(--accent); color:#fff; border:0; border-radius:12px; font:inherit; font-size:18px; font-weight:700; padding:15px 38px; min-height:56px; width:100%; max-width:420px; cursor:pointer; }
+  .qghost { display:inline-block; margin-top:12px; background:var(--surface); color:var(--text); border:1px solid var(--line2); border-radius:12px; font:inherit; font-size:16px; font-weight:600; padding:13px 30px; min-height:52px; width:100%; max-width:420px; cursor:pointer; }
+  .note { color:var(--faint); font-size:12.5px; margin:16px auto 0; max-width:520px; line-height:1.55; }
+  .qhead { display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:8px; }
+  .qprog { font-family:'Barlow Condensed', sans-serif; font-weight:600; font-size:21px; letter-spacing:.04em; text-transform:uppercase; }
+  .qscore { color:var(--muted); font-size:14.5px; font-variant-numeric:tabular-nums; }
+  .qbar { height:6px; background:var(--surface2); border-radius:99px; overflow:hidden; margin-bottom:16px; }
+  .qbar i { display:block; height:100%; background:var(--accent); border-radius:99px; }
+  .qphoto { border:1px solid var(--line); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; background:var(--bg2); }
+  .qphoto.revealed { border-color:#2ea86a; box-shadow:inset 0 0 0 2px #2ea86a; }
+  .qphoto.revealed-missed { border-color:var(--amber); box-shadow:inset 0 0 0 2px var(--amber); }
+  .qphoto.revealed-neutral { border-color:#4b5563; box-shadow:inset 0 0 0 2px #4b5563; }
+  .qphotoview { position:relative; aspect-ratio:16/10; flex:none; width:100%; overflow:hidden; display:flex; align-items:center; justify-content:center; background:radial-gradient(120% 120% at 50% 0%, #23262e 0%, #12141a 58%, #0b0c0f 100%); }
+  .qphoto.revealed .qphotoview, .qphoto.revealed-missed .qphotoview, .qphoto.revealed-neutral .qphotoview { aspect-ratio:16/9; }
+  .qbg { position:absolute; inset:0; background-size:cover; background-position:center; filter:blur(22px) brightness(.48) saturate(1.15); transform:scale(1.18); z-index:0; pointer-events:none; }
+  .qmain { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:center center; z-index:1; }
+  .qyear { position:absolute; top:12px; left:12px; z-index:3; display:inline-flex; background:rgba(7,8,11,.90); color:#fff; border:1px solid rgba(255,255,255,.22); font-family:'Barlow Condensed', sans-serif; font-weight:700; font-size:20px; letter-spacing:.06em; line-height:1; padding:8px 13px 7px; border-radius:999px; box-shadow:0 2px 10px rgba(0,0,0,.45); font-variant-numeric:tabular-nums; }
+  @media (max-width:560px){ .qyear { font-size:18px; top:10px; left:10px; padding:7px 11px 6px; } }
+  .qcorrect-tag { position:absolute; top:12px; right:12px; z-index:3; display:inline-flex; background:#1d7a49; color:#fff; border:1px solid rgba(255,255,255,.25); font-family:'Barlow Condensed', sans-serif; font-weight:700; font-size:17px; letter-spacing:.08em; text-transform:uppercase; line-height:1; padding:7px 12px 6px; border-radius:999px; box-shadow:0 2px 10px rgba(0,0,0,.45); }
+  .qcorrect-tag.answer { background:#3f454f; color:#e5e7eb; border-color:rgba(255,255,255,.18); }
+  @media (max-width:560px){ .qcorrect-tag { font-size:15px; top:10px; right:10px; padding:6px 10px 5px; } }
+  .qmainstrip { display:flex; align-items:center; background:var(--bg2); border-top:1px solid var(--line2); padding:10px 13px; font-size:15px; font-weight:600; line-height:1.3; }
+  .qcmp2 { margin-top:10px; }
+  .qcar-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:8px; }
+  .qcar-title { font-size:11.5px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; color:var(--faint); }
+  .qcar-pos { color:var(--muted); font-size:13.5px; font-variant-numeric:tabular-nums; }
+  .qcar-track { display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; padding:2px; -webkit-overflow-scrolling:touch; }
+  .qcar-track::-webkit-scrollbar { display:none; }
+  .qslide { flex:0 0 86%; scroll-snap-align:center; margin:0; background:var(--bg2); border:1px solid var(--line2); border-radius:12px; overflow:hidden; }
+  .qslide.pick { border:2px solid var(--accent); }
+  .slideph { position:relative; aspect-ratio:16/9; overflow:hidden; background:radial-gradient(120% 120% at 50% 0%, #23262e 0%, #12141a 58%, #0b0c0f 100%); display:flex; align-items:center; justify-content:center; }
+  .slideph img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:center center; }
+  .qslide figcaption { display:flex; align-items:center; gap:8px; padding:9px 11px; font-size:14.5px; font-weight:600; line-height:1.3; }
+  .cmptag { flex:none; font-family:'Barlow Condensed', sans-serif; font-weight:700; font-size:13px; letter-spacing:.07em; text-transform:uppercase; line-height:1; padding:5px 9px 4px; border-radius:999px; color:#fff; }
+  .cmptag.pick { background:var(--accent); }
+  .qcar-dots { display:flex; gap:7px; justify-content:center; margin-top:10px; }
+  .qdot { width:8px; height:8px; border-radius:50%; background:var(--line2); }
+  .qdot.on { background:var(--accent); }
+  .qprompt { font-family:'Barlow Condensed', sans-serif; font-weight:600; font-size:24px; text-transform:uppercase; letter-spacing:.03em; margin:18px 0 12px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .qprompt-text { flex:1; min-width:0; white-space:nowrap; }
+  @media (max-width:380px){ .qprompt { font-size:21px; } }
+  .qnext { background:var(--accent); color:#fff; border:0; border-radius:12px; font:inherit; font-size:17px; font-weight:700; padding:13px; min-height:52px; cursor:pointer; }
+  .qnext-top { flex:none; font-size:15.5px; padding:10px 22px; min-height:44px; }
+  @media (max-width:380px){ .qnext-top { padding:9px 16px; } }
+  .opts { display:flex; flex-direction:column; gap:10px; }
+  .opt { width:100%; text-align:left; background:var(--surface); border:1px solid var(--line2); color:var(--text); border-radius:12px; font:inherit; font-size:17px; font-weight:600; padding:15px 16px; min-height:56px; cursor:pointer; }
+  .opt:disabled { cursor:default; }
+  .opt.right { border-color:#2ea86a; background:rgba(46,168,106,.18); color:#eafff3; }
+  .opt.wrong { border-color:var(--accent); background:rgba(232,50,30,.18); }
+  .opt.ansmiss { border-color:var(--amber); background:rgba(245,185,33,.16); color:#fff7e0; }
+  .opt.ansneutral { border-color:#6b7280; background:rgba(255,255,255,.06); }
+  .opt.dim { opacity:.45; }
+  .qskip { width:100%; margin-top:10px; background:none; border:1px dashed var(--line2); color:var(--muted); border-radius:12px; font:inherit; font-size:15.5px; font-weight:600; padding:13px; min-height:50px; cursor:pointer; }
+  .qfeedback { margin-top:16px; background:var(--surface); border:1px solid var(--line2); border-radius:14px; padding:18px; }
+  .qverdict { font-family:'Barlow Condensed', sans-serif; font-weight:700; font-size:27px; text-transform:uppercase; margin:0; line-height:1.05; }
+  .qverdict.good { color:#3ecf7f; }
+  .qverdict.missed { color:var(--amber); }
+  .qverdict.meh { color:var(--muted); }
+  .qanswer { font-size:19px; font-weight:700; margin:8px 0 2px; }
+  .qfrows { margin-top:14px; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--bg2); }
+  .qfrow { display:flex; align-items:baseline; justify-content:space-between; gap:18px; padding:11px 14px; }
+  .qfrow + .qfrow { border-top:1px solid var(--line); }
+  .qlabel { flex:none; font-size:11.5px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; color:var(--faint); }
+  .qval { min-width:0; font-size:16.5px; font-weight:600; text-align:right; overflow-wrap:break-word; }
+  .qsched { display:inline-block; margin:14px 0 0; background:var(--surface2); border:1px solid var(--line2); border-radius:999px; padding:8px 14px; color:var(--muted); font-size:14.5px; line-height:1.4; }
+  .qfbrow { display:flex; gap:10px; margin-top:16px; align-items:stretch; }
+  .qfbrow .qnext { flex:1; }
+  .qdone { text-align:center; padding:26px 6px 6px; }
+  .qdone h2 { font-size:clamp(34px,7vw,50px); margin:0 0 6px; }
+  .bigscore { font-family:'Barlow Condensed', sans-serif; font-weight:700; font-size:76px; line-height:1; color:var(--accent); margin:10px 0 2px; }
+  .scorelabel { color:var(--faint); font-size:12.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; margin:0 0 18px; }
+  .qdone .qfrows { max-width:420px; margin:16px auto 4px; text-align:left; }
   .hidden { display:none !important; }
-  .note { color:#8b95a3; font-size:12.5px; margin-top:16px; line-height:1.55; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="brand">Pop Quiz</div>
-  <h1>Car ID Guide</h1>
+<div class="wrap" id="quizView">
+  <div id="masthead">
+    <p class="kicker">The visual field guide</p>
+    <h1 class="mast">Car ID <span class="thin">Guide</span></h1>
+  </div>
+
+  <div id="topBlock">
+    <div class="qstats">
+      <div class="qstat"><b id="stDue">0</b><span>Due now</span></div>
+      <div class="qstat"><b id="stLearned">0</b><span>Learned</span></div>
+      <div class="qstat"><b id="stAcc">—</b><span>Accuracy</span></div>
+    </div>
+    <p class="qorder">New cars come most popular first. Progress is saved on this device and picks up where you left off.</p>
+  </div>
 
   <div id="home">
-    <div class="stats">
-      <div class="stat"><div class="k">Learned</div><div class="v" id="stLearned">0</div></div>
-      <div class="stat"><div class="k">Due</div><div class="v" id="stDue">0</div></div>
-      <div class="stat"><div class="k">Accuracy</div><div class="v" id="stAcc">—</div></div>
+    <div class="qstart">
+      <h2>Pop quiz</h2>
+      <p>One photo, four names. Guess the car. Get it right and it comes back later and later: a day, then 3 days, a week, a month. Miss it and it returns in 10 minutes. Anki style.</p>
+      <button class="qbig" id="startBtn">Start 15-question session</button>
+      <div class="note">Lifeboat edition on a standalone host, because Spaces are unreachable on this connection. Your first 241 cars are marked done, so sessions pick up where the Space left off. Progress in this edition stays in this browser and does not sync back to the Space.</div>
     </div>
-    <button class="primary" id="startBtn">Start session</button>
-    <div class="note">Lifeboat edition on a standalone host, because Spaces are unreachable on this connection. Your first 241 cars are marked done, so sessions pick up where the Space left off. Progress in this edition stays in this browser and does not sync back to the Space.</div>
   </div>
 
   <div id="quiz" class="hidden">
-    <div class="photocard">
-      <div class="bg" id="photoBg"></div>
-      <img class="main" id="photoMain" alt="Car photo">
-      <div class="yearchip" id="yearChip"></div>
-      <div class="namestrip hidden" id="nameStrip"></div>
+    <div class="qhead">
+      <span class="qprog" id="qCount"></span>
+      <span class="qscore" id="qScore"></span>
     </div>
-    <div class="qrow">
-      <div class="qtitle">What car is this?</div>
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span class="qcount" id="qCount"></span>
-        <button class="nextsmall hidden" id="nextSmall">Next</button>
+    <div class="qbar"><i id="qBarFill"></i></div>
+    <div class="qphoto" id="photoCard">
+      <div class="qphotoview">
+        <div class="qbg" id="photoBg"></div>
+        <img class="qmain" id="photoMain" alt="Car photo">
+        <div class="qyear" id="yearChip"></div>
+        <div class="qcorrect-tag hidden" id="correctTag"></div>
       </div>
+      <div class="qmainstrip hidden" id="nameStrip"></div>
+    </div>
+    <div class="qcmp2 hidden" id="cmpWrap">
+      <div class="qcar-head">
+        <span class="qcar-title" id="cmpTitle"></span>
+        <span class="qcar-pos" id="cmpPos"></span>
+      </div>
+      <div class="qcar-track" id="carousel"></div>
+      <div class="qcar-dots" id="cmpDots"></div>
+    </div>
+    <div class="qprompt">
+      <span class="qprompt-text">What car is this?</span>
+      <button class="qnext qnext-top hidden" id="nextSmall">Next</button>
     </div>
     <div class="opts" id="opts"></div>
-    <button class="ghost dontknow" id="dontKnowBtn">Don't know</button>
-    <div id="reveal" class="hidden">
-      <div class="verdict" id="verdict"></div>
-      <div class="carousel" id="carousel"></div>
-      <div class="facts" id="facts"></div>
-      <div><span class="pill" id="comeback"></span></div>
-      <button class="primary nextbtn" id="nextBtn">Next</button>
+    <button class="qskip" id="dontKnowBtn">Don’t know</button>
+    <div class="qfeedback hidden" id="reveal">
+      <p class="qverdict" id="verdict"></p>
+      <div class="qanswer" id="qAnswer"></div>
+      <div class="qfrows" id="facts"></div>
+      <span class="qsched" id="comeback"></span>
+      <div class="qfbrow">
+        <button class="qnext" id="nextBtn">Next</button>
+      </div>
     </div>
   </div>
 
   <div id="done" class="hidden">
-    <div class="verdict good">Session done</div>
-    <div class="facts" id="doneFacts"></div>
-    <button class="primary nextbtn" id="againBtn">Another session</button>
-    <button class="ghost nextbtn" id="homeBtn">Back to start</button>
+    <div class="qdone">
+      <h2>Session done</h2>
+      <div class="bigscore" id="bigScore"></div>
+      <p class="scorelabel">Correct this session</p>
+      <div class="qfrows" id="doneFacts"></div>
+      <button class="qbig" id="againBtn">Start new session</button>
+      <br>
+      <button class="qghost" id="homeBtn">Back to start</button>
+    </div>
   </div>
 </div>
 
@@ -155,7 +224,7 @@ function distractors(idx){
   return out;
 }
 
-let session = [], pos = 0, sessionCorrect = 0, answered = false, currentChoices = [];
+let session = [], pos = 0, sessionCorrect = 0, sessionGuesses = 0, answered = false, currentChoices = [];
 
 function buildSession(){
   const due = [], fresh = [];
@@ -165,7 +234,7 @@ function buildSession(){
   }
   due.sort(()=>Math.random()-0.5);
   session = due.concat(fresh).slice(0,15);
-  pos = 0; sessionCorrect = 0;
+  pos = 0; sessionCorrect = 0; sessionGuesses = 0;
 }
 
 function prefetch(from){
@@ -179,6 +248,11 @@ function showQuestion(){
   const idx = session[pos];
   const car = CARS[idx];
   document.getElementById('qCount').textContent = 'Question ' + (pos+1) + ' of ' + session.length;
+  document.getElementById('qScore').textContent = 'Score ' + sessionCorrect;
+  document.getElementById('qBarFill').style.width = Math.round(100*pos/session.length) + '%';
+  document.getElementById('photoCard').className = 'qphoto';
+  document.getElementById('correctTag').classList.add('hidden');
+  document.getElementById('cmpWrap').classList.add('hidden');
   document.getElementById('photoBg').style.backgroundImage = 'url("' + car.img + '")';
   document.getElementById('photoMain').src = car.img;
   const chip = document.getElementById('yearChip');
@@ -224,6 +298,7 @@ function answer(ci, btn){
   const idx = session[pos];
   const car = CARS[idx];
   const right = ci===idx;
+  sessionGuesses++;
   store.seen++;
   if (right){ store.correct++; sessionCorrect++; }
   const r = settle(idx, right ? 'right' : 'wrong');
@@ -241,39 +316,53 @@ function dontKnow(){
 function reveal(idx, kind, pickIdx, r){
   const car = CARS[idx];
   document.querySelectorAll('.opt').forEach(b=>{
-    if (b.textContent===car.m) b.classList.add('right');
+    b.disabled = true;
+    if (b.textContent===car.m) b.classList.add(kind==='right' ? 'right' : (kind==='wrong' ? 'ansmiss' : 'ansneutral'));
     else if (pickIdx>=0 && b.textContent===CARS[pickIdx].m) b.classList.add('wrong');
     else b.classList.add('dim');
   });
+  document.getElementById('qScore').textContent = 'Score ' + sessionCorrect;
+  document.getElementById('qBarFill').style.width = Math.round(100*(pos+1)/session.length) + '%';
+  const card = document.getElementById('photoCard');
+  card.classList.add(kind==='right' ? 'revealed' : (kind==='wrong' ? 'revealed-missed' : 'revealed-neutral'));
+  const tag = document.getElementById('correctTag');
+  tag.textContent = kind==='right' ? 'Correct' : 'Answer';
+  tag.className = 'qcorrect-tag' + (kind==='right' ? '' : ' answer');
+  document.getElementById('qAnswer').textContent = car.m;
+  const lastBtn = (pos >= session.length-1) ? 'See results' : 'Next';
+  document.getElementById('nextBtn').textContent = lastBtn;
+  document.getElementById('nextSmall').textContent = lastBtn;
   document.getElementById('dontKnowBtn').classList.add('hidden');
   const strip = document.getElementById('nameStrip');
   strip.textContent = car.m;
   strip.classList.remove('hidden');
   const v = document.getElementById('verdict');
-  if (kind==='right'){ v.textContent = 'CORRECT'; v.className = 'verdict good'; }
-  else if (kind==='wrong'){ v.textContent = 'MISSED'; v.className = 'verdict bad'; }
-  else { v.textContent = 'NO GUESS'; v.className = 'verdict none'; }
+  if (kind==='right'){ v.textContent = 'CORRECT'; v.className = 'qverdict good'; }
+  else if (kind==='wrong'){ v.textContent = 'MISSED'; v.className = 'qverdict missed'; }
+  else { v.textContent = 'NO GUESS'; v.className = 'qverdict meh'; }
   const carEl = document.getElementById('carousel');
   carEl.innerHTML = '';
-  const cards = {};
-  for (const ci of currentChoices){
-    const d = document.createElement('div');
-    d.className = 'ccard' + (ci===idx ? ' isright' : '') + (ci===pickIdx && pickIdx!==idx ? ' ispick' : '');
-    d.innerHTML = '<div class="cimg"><img src="' + CARS[ci].img + '" alt=""></div><div class="cname">' + CARS[ci].m + '</div>';
+  const slideIdx = [];
+  if (kind==='wrong' && pickIdx>=0) slideIdx.push(pickIdx);
+  for (const ci of currentChoices){ if (ci!==idx && ci!==pickIdx) slideIdx.push(ci); }
+  for (const ci of slideIdx){
+    const d = document.createElement('figure');
+    d.className = 'qslide' + (ci===pickIdx && kind==='wrong' ? ' pick' : '');
+    d.innerHTML = '<div class="slideph"><img src="' + CARS[ci].img + '" alt=""></div><figcaption>' + (ci===pickIdx && kind==='wrong' ? '<span class="cmptag pick">Your pick</span>' : '') + '<span class="cmpname">' + CARS[ci].m + '</span></figcaption>';
     carEl.appendChild(d);
-    cards[ci] = d;
   }
-  const focus = (kind==='wrong' && pickIdx>=0) ? cards[pickIdx] : cards[idx];
-  requestAnimationFrame(()=>{ if (focus) carEl.scrollLeft = focus.offsetLeft - carEl.offsetLeft - 16; });
-  const yearRow = car.py ? ['Photo year', car.py] : ['Years', car.y || '—'];
-  const rows = [
-    ['Brand', car.b],
-    yearRow,
-    ['Body style', car.bs || '—'],
-    ['Country', car.ct || '—'],
-  ];
-  document.getElementById('facts').innerHTML = rows.map(rw=>'<div class="row"><span class="k">'+rw[0]+'</span><span class="v">'+rw[1]+'</span></div>').join('');
-  document.getElementById('comeback').textContent = kind==='right' ? 'Comes back ' + LADDER_LABEL[r.step] : 'Comes back in 10 minutes';
+  document.getElementById('cmpTitle').textContent = (kind==='wrong' && pickIdx>=0) ? 'Compare your pick' : 'Compare the other options';
+  const dots = document.getElementById('cmpDots');
+  dots.innerHTML = slideIdx.map((_,i)=>'<span class="qdot' + (i===0 ? ' on' : '') + '"></span>').join('');
+  document.getElementById('cmpPos').textContent = slideIdx.length ? '1 of ' + slideIdx.length : '';
+  document.getElementById('cmpWrap').classList.remove('hidden');
+  carEl.scrollLeft = 0;
+  const rows = [['Brand', car.b]];
+  if (car.py) rows.push(['Photo year', car.py]);
+  if (car.bs) rows.push(['Body style', car.bs]);
+  if (car.ct) rows.push(['Country', car.ct]);
+  document.getElementById('facts').innerHTML = rows.map(rw=>'<div class="qfrow"><span class="qlabel">'+rw[0]+'</span><span class="qval">'+rw[1]+'</span></div>').join('');
+  document.getElementById('comeback').textContent = kind==='right' ? 'Comes back ' + LADDER_LABEL[r.step] + '.' : 'Comes back in 10 minutes, later this session or next time you open the quiz.';
   document.getElementById('reveal').classList.remove('hidden');
   document.getElementById('nextSmall').classList.remove('hidden');
 }
@@ -286,12 +375,18 @@ function next(){
 
 function finish(){
   document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('masthead').classList.remove('hidden');
+  document.getElementById('topBlock').classList.remove('hidden');
   document.getElementById('done').classList.remove('hidden');
-  const rows = [
-    ['Questions', session.length],
-    ['Correct first try', sessionCorrect],
-  ];
-  document.getElementById('doneFacts').innerHTML = rows.map(rw=>'<div class="row"><span class="k">'+rw[0]+'</span><span class="v">'+rw[1]+'</span></div>').join('');
+  document.getElementById('bigScore').textContent = sessionCorrect + ' / ' + session.length;
+  let learned=0, due=0;
+  for (const k in store.cars){ const r = store.cars[k]; if (r.step>=2) learned++; if (r.due && r.due<=Date.now()) due++; }
+  const rows = [];
+  if (sessionGuesses>0) rows.push(['Session accuracy', Math.round(100*sessionCorrect/sessionGuesses)+'%']);
+  rows.push(['Due now', due]);
+  rows.push(['Learned overall', learned]);
+  if (store.seen) rows.push(['All-time accuracy', Math.round(100*store.correct/store.seen)+'%']);
+  document.getElementById('doneFacts').innerHTML = rows.map(rw=>'<div class="qfrow"><span class="qlabel">'+rw[0]+'</span><span class="qval">'+rw[1]+'</span></div>').join('');
   refreshStats();
   window.scrollTo(0,0);
 }
@@ -300,6 +395,8 @@ function start(){
   buildSession();
   if (!session.length) return;
   document.getElementById('home').classList.add('hidden');
+  document.getElementById('masthead').classList.add('hidden');
+  document.getElementById('topBlock').classList.add('hidden');
   document.getElementById('done').classList.add('hidden');
   document.getElementById('quiz').classList.remove('hidden');
   showQuestion();
@@ -312,6 +409,15 @@ document.getElementById('homeBtn').onclick = ()=>{
   document.getElementById('home').classList.remove('hidden');
   refreshStats();
 };
+document.getElementById('carousel').addEventListener('scroll', ()=>{
+  const el = document.getElementById('carousel');
+  const slide = el.querySelector('.qslide');
+  if (!slide) return;
+  const w = slide.offsetWidth + 10;
+  const n = Math.max(0, Math.min(el.children.length-1, Math.round(el.scrollLeft / w)));
+  document.getElementById('cmpPos').textContent = (n+1) + ' of ' + el.children.length;
+  document.querySelectorAll('#cmpDots .qdot').forEach((d,i)=>d.classList.toggle('on', i===n));
+}, { passive:true });
 document.getElementById('nextBtn').onclick = next;
 document.getElementById('nextSmall').onclick = next;
 document.getElementById('dontKnowBtn').onclick = dontKnow;
