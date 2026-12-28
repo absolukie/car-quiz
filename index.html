@@ -190,6 +190,7 @@
       <p id="doneNext"></p>
       <button class="qbig" id="againBtn">Start new session</button>
       <br>
+      <span id="resetWrap" class="hidden"><button class="qghost" id="resetBtn">Reset this queue</button><br></span>
       <button class="qghost" id="homeBtn">Back to start</button>
     </div>
   </div>
@@ -436,7 +437,10 @@ function next(){
   showQuestion();
 }
 
+const QUEUE_LABELS = { luxury: 'the luxury queue', lux100: 'the $100k+ queue', lux200: 'the $200k+ queue', lux500: 'the $500k+ queue' };
 function finish(){
+  const rb = document.getElementById('resetBtn');
+  if (QUEUE_LABELS[mode]) { rb.textContent = 'Reset ' + QUEUE_LABELS[mode]; document.getElementById('resetWrap').classList.remove('hidden'); } else { document.getElementById('resetWrap').classList.add('hidden'); }
   document.getElementById('quiz').classList.add('hidden');
   document.getElementById('masthead').classList.remove('hidden');
   document.getElementById('topBlock').classList.remove('hidden');
@@ -477,6 +481,15 @@ document.getElementById('lux100Btn').onclick = ()=>start('lux100');
 document.getElementById('lux200Btn').onclick = ()=>start('lux200');
 document.getElementById('lux500Btn').onclick = ()=>start('lux500');
 document.getElementById('againBtn').onclick = ()=>start(mode);
+document.getElementById('resetBtn').onclick = ()=>{
+  const fresh = { cars:{}, seen:0, correct:0 };
+  if (mode === 'luxury') { luxStore = fresh; try { localStorage.setItem(LUXKEY, JSON.stringify(luxStore)); } catch(e) {} }
+  else if (tierStores[mode]) { tierStores[mode] = fresh; try { localStorage.setItem(TIERKEYS[mode], JSON.stringify(fresh)); } catch(e) {} }
+  else return;
+  document.getElementById('done').classList.add('hidden');
+  document.getElementById('home').classList.remove('hidden');
+  refreshStats();
+};
 document.getElementById('homeBtn').onclick = ()=>{
   document.getElementById('done').classList.add('hidden');
   document.getElementById('home').classList.remove('hidden');
