@@ -69,6 +69,7 @@
   .qslide figcaption { display:flex; align-items:center; gap:8px; padding:9px 11px; font-size:14.5px; font-weight:600; line-height:1.3; }
   .cmptag { flex:none; font-family:'Barlow Condensed', sans-serif; font-weight:700; font-size:13px; letter-spacing:.07em; text-transform:uppercase; line-height:1; padding:5px 9px 4px; border-radius:999px; color:#fff; }
   .cmptag.pick { background:var(--accent); }
+  .slideprice { position:absolute; right:8px; bottom:8px; z-index:2; background:rgba(7,8,11,.82); color:#c9ced8; border:1px solid rgba(255,255,255,.18); font-family:'Barlow Condensed', sans-serif; font-weight:600; font-size:14.5px; letter-spacing:.04em; line-height:1; padding:5px 8px 4px; border-radius:999px; font-variant-numeric:tabular-nums; }
   .qcar-dots { display:flex; gap:7px; justify-content:center; margin-top:10px; }
   .qdot { width:8px; height:8px; border-radius:50%; background:var(--line2); }
   .qdot.on { background:var(--accent); }
@@ -405,7 +406,7 @@ function reveal(idx, kind, pickIdx, r){
   for (const ci of slideIdx){
     const d = document.createElement('figure');
     d.className = 'qslide' + (ci===pickIdx && kind==='wrong' ? ' pick' : '');
-    d.innerHTML = '<div class="slideph"><span class="initial-sm">' + CARS[ci].b.charAt(0) + '</span><img src="' + CARS[ci].img + '" alt=""></div><figcaption>' + (ci===pickIdx && kind==='wrong' ? '<span class="cmptag pick">Your pick</span>' : '') + '<span class="cmpname">' + CARS[ci].m + '</span></figcaption>';
+    d.innerHTML = '<div class="slideph"><span class="initial-sm">' + CARS[ci].b.charAt(0) + '</span><img src="' + CARS[ci].img + '" alt="">' + (CARS[ci].pr ? '<span class="slideprice">' + CARS[ci].pr + '</span>' : '') + '</div><figcaption>' + (ci===pickIdx && kind==='wrong' ? '<span class="cmptag pick">Your pick</span>' : '') + '<span class="cmpname">' + CARS[ci].m + '</span></figcaption>';
     carEl.appendChild(d);
   }
   document.getElementById('cmpTitle').textContent = (kind==='wrong' && pickIdx>=0) ? 'Compare your pick' : 'Compare the other options';
